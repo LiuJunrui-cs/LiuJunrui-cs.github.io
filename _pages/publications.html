@@ -6,31 +6,120 @@ author_profile: true
 ---
 
 {% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+  <div class="wordwrap">
+    You can also find my articles on
+    <a href="{{ site.author.googlescholar }}">
+      my Google Scholar profile
+    </a>.
+  </div>
 {% endif %}
 
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
+<!-- Sort publications by date -->
+{% assign publications = site.publications
+    | sort: "date"
+    | reverse %}
+
 {% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-       {% include publication-compact.html %}
-    {% endfor %}
+
+  <!-- Level 1: Publication categories -->
+  {% for category in site.publication_category %}
+
+    {% assign category_key = category[0] %}
+
+    {% assign category_publications = publications
+        | where: "category", category_key %}
+
+    {% assign category_count = category_publications | size %}
+
+    {% if category_count > 0 %}
+
+      <details class="pub-category" open>
+
+        <summary>
+          <span class="pub-category-title">
+            {{ category[1].title }}
+          </span>
+
+          <span class="pub-count">
+            {{ category_count }}
+          </span>
+        </summary>
+
+        <div class="pub-category-content">
+
+          <!-- Group publications by year -->
+          {% assign publications_by_year = category_publications
+              | group_by_exp: "post", "post.date | date: '%Y'" %}
+
+          <!-- Level 2: Publication years -->
+          {% for year in publications_by_year %}
+
+            <details class="pub-year"
+              {% if forloop.first %}open{% endif %}>
+
+              <summary>
+                <span class="pub-year-title">
+                  {{ year.name }}
+                </span>
+
+                <span class="pub-count">
+                  {{ year.items | size }}
+                </span>
+              </summary>
+
+              <div class="pub-year-content">
+
+                {% for post in year.items %}
+                  {% include publication-compact.html %}
+                {% endfor %}
+
+              </div>
+
+            </details>
+
+          {% endfor %}
+
+        </div>
+
+      </details>
+
+    {% endif %}
+
   {% endfor %}
+
 {% else %}
-  {% for post in site.publications reversed %}
-     {% include publication-compact.html %}
+
+  <!-- Fallback: Group all publications by year -->
+  {% assign publications_by_year = publications
+      | group_by_exp: "post", "post.date | date: '%Y'" %}
+
+  {% for year in publications_by_year %}
+
+    <details class="pub-year"
+      {% if forloop.first %}open{% endif %}>
+
+      <summary>
+        <span class="pub-year-title">
+          {{ year.name }}
+        </span>
+
+        <span class="pub-count">
+          {{ year.items | size }}
+        </span>
+      </summary>
+
+      <div class="pub-year-content">
+
+        {% for post in year.items %}
+          {% include publication-compact.html %}
+        {% endfor %}
+
+      </div>
+
+    </details>
+
   {% endfor %}
+
 {% endif %}
-
-
-
