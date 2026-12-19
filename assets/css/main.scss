@@ -43,11 +43,27 @@
 @import "custom";
 
 .bio-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+
     background: rgba(50, 105, 168, 0.06);
     border: 1px solid rgba(50, 105, 168, 0.18);
     border-left: 5px solid #3269a8;
-    border-radius: 10px;
-    padding: 24px 28px;
-    margin: 20px 0;
+
+    border-radius: clamp(6px, 0.8vw, 12px);
+    padding: clamp(16px, 2.2vw, 36px);
+    margin: clamp(16px, 2vw, 28px) 0;
+
     line-height: 1.8;
+    text-align: justify;
+    text-align-last: left;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+    .bio-card {
+        text-align: left;
+        border-left-width: 3px;
+    }
 }
