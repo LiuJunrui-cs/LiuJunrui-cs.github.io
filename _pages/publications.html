@@ -16,9 +16,9 @@ author_profile: true
 
 {% include base_path %}
 
-<!-- Sort publications by date -->
+<!-- Sort publications by pub_year -->
 {% assign publications = site.publications
-    | sort: "date"
+    | sort: "pub_year"
     | reverse %}
 
 {% if site.publication_category %}
@@ -51,7 +51,7 @@ author_profile: true
 
           <!-- Group publications by year -->
           {% assign publications_by_year = category_publications
-              | group_by_exp: "post", "post.date | date: '%Y'" %}
+              | group_by_exp: "post", "post.pub_year | pub_year: '%Y'" %}
 
           <!-- Level 2: Publication years -->
           {% for year in publications_by_year %}
@@ -93,7 +93,7 @@ author_profile: true
 
   <!-- Fallback: Group all publications by year -->
   {% assign publications_by_year = publications
-      | group_by_exp: "post", "post.date | date: '%Y'" %}
+      | group_by_exp: "post", "post.pub_year | pub_year: '%Y'" %}
 
   {% for year in publications_by_year %}
 

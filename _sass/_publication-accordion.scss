@@ -5,11 +5,13 @@
 /* 一级折叠：论文类别 */
 
 .pub-category {
-    box-sizing: border-box;
     width: 100%;
+    box-sizing: border-box;
     margin: 20px 0;
-    border: 1px solid rgba(50, 105, 168, 0.22);
-    border-radius: 10px;
+
+    background: transparent;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 8px;
     overflow: hidden;
 }
 
@@ -17,15 +19,19 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: clamp(14px, 1.5vw, 22px);
-    background: rgba(50, 105, 168, 0.12);
+
+    padding: clamp(14px, 1.5vw, 20px);
+
+    background: rgba(128, 128, 128, 0.08);
+    color: inherit;
+
     cursor: pointer;
     list-style: none;
     transition: background 0.2s ease;
 }
 
 .pub-category > summary:hover {
-    background: rgba(50, 105, 168, 0.20);
+    background: rgba(128, 128, 128, 0.14);
 }
 
 .pub-category-title {
@@ -34,17 +40,22 @@
 }
 
 .pub-category-content {
-    padding: clamp(8px, 1.2vw, 18px);
+    padding: clamp(8px, 1.2vw, 16px);
+    background: transparent;
 }
 
 
-/* 二级折叠：发表年份 */
+/* =================================
+   二级折叠：发表年份
+   ================================= */
 
 .pub-year {
-    box-sizing: border-box;
     width: 100%;
-    margin: 10px 0;
-    border: 1px solid rgba(50, 105, 168, 0.15);
+    box-sizing: border-box;
+    margin: 8px 0;
+
+    background: transparent;
+    border: 1px solid rgba(128, 128, 128, 0.20);
     border-radius: 6px;
     overflow: hidden;
 }
@@ -53,15 +64,19 @@
     display: flex;
     align-items: center;
     gap: 12px;
+
     padding: clamp(10px, 1vw, 16px);
-    background: rgba(50, 105, 168, 0.045);
+
+    background: transparent;
+    color: inherit;
+
     cursor: pointer;
     list-style: none;
     transition: background 0.2s ease;
 }
 
 .pub-year > summary:hover {
-    background: rgba(50, 105, 168, 0.10);
+    background: rgba(128, 128, 128, 0.08);
 }
 
 .pub-year-title {
@@ -71,22 +86,31 @@
 
 .pub-year-content {
     padding: clamp(12px, 1.5vw, 24px);
+    background: transparent;
+    color: inherit;
 }
 
 
-/* 公共样式：论文数量 */
+/* =================================
+   论文数量
+   ================================= */
 
 .pub-count {
     margin-left: auto;
-    padding: 2px 10px;
-    border-radius: 12px;
-    background: rgba(50, 105, 168, 0.12);
-    font-size: 0.8em;
-    font-weight: 500;
+    padding: 2px 8px;
+
+    background: transparent;
+    color: inherit;
+
+    font-size: 0.85em;
+    font-weight: normal;
+    opacity: 0.75;
 }
 
 
-/* 公共样式：折叠箭头 */
+/* =================================
+   折叠箭头
+   ================================= */
 
 .pub-category > summary::-webkit-details-marker,
 .pub-year > summary::-webkit-details-marker {
@@ -98,8 +122,10 @@
     content: "";
     width: 8px;
     height: 8px;
+
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
+
     transform: rotate(-45deg);
     transition: transform 0.2s ease;
 }
@@ -111,11 +137,13 @@
 
 .pub-category[open] > summary,
 .pub-year[open] > summary {
-    border-bottom: 1px solid rgba(50, 105, 168, 0.15);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.20);
 }
 
 
-/* 移动端适配 */
+/* =================================
+   移动端适配
+   ================================= */
 
 @media (max-width: 600px) {
     .pub-category-content {
