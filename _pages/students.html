@@ -1,0 +1,93 @@
+---
+layout: archive
+title: "Students"
+permalink: /students/
+author_profile: true
+---
+
+{% for group in site.data.students %}
+
+  {% assign student_count = group.students | size %}
+
+  {% if student_count > 0 %}
+
+    <details class="student-group" open>
+
+      <summary>
+        <span class="student-group-title">
+          {{ group.title }}
+        </span>
+
+        <span class="student-count">
+          {{ student_count }}
+        </span>
+      </summary>
+
+      <div class="student-grid">
+
+        {% for student in group.students %}
+
+          <article class="student-card">
+
+            <!-- Student photo -->
+            {% if student.photo %}
+              <img class="student-photo"
+                   src="{{ student.photo | relative_url }}"
+                   alt="{{ student.name | escape }}"
+                   loading="lazy">
+            {% else %}
+              <div class="student-avatar" aria-hidden="true">
+                {{ student.initials }}
+              </div>
+            {% endif %}
+
+            <!-- Student information -->
+            <div class="student-info">
+
+              <h3 class="student-name">
+                {% if student.homepage %}
+                  <a href="{{ student.homepage }}">
+                    {{ student.name }}
+                  </a>
+                {% else %}
+                  {{ student.name }}
+                {% endif %}
+              </h3>
+
+              {% if student.chinese_name %}
+                <div class="student-chinese-name">
+                  {{ student.chinese_name }}
+                </div>
+              {% endif %}
+
+              <div class="student-program">
+                {{ student.program }},
+                {{ student.period }}
+              </div>
+
+              {% if student.email %}
+                <div class="student-email">
+                  <a href="mailto:{{ student.email }}">
+                    {{ student.email }}
+                  </a>
+                </div>
+              {% endif %}
+
+              <div class="student-research">
+                <strong>Research Interests</strong>
+                <p>{{ student.research }}</p>
+              </div>
+
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+    </details>
+
+  {% endif %}
+
+{% endfor %}

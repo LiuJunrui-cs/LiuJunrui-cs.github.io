@@ -1,19 +1,29 @@
-/* =================================
+/* ==========================================
    Publication Accordion
-   ================================= */
+   ========================================== */
 
-/* 一级折叠：论文类别 */
+
+/* ==========================================
+   Level 1: Publication Categories
+   一级折叠：论文类别
+   ========================================== */
 
 .pub-category {
+    display: block;
     width: 100%;
     box-sizing: border-box;
+
     margin: 20px 0;
 
     background: transparent;
+    color: inherit;
+
     border: 1px solid rgba(128, 128, 128, 0.25);
     border-radius: 8px;
     overflow: hidden;
 }
+
+/* 一级分类标题栏 */
 
 .pub-category > summary {
     display: flex;
@@ -27,6 +37,7 @@
 
     cursor: pointer;
     list-style: none;
+
     transition: background 0.2s ease;
 }
 
@@ -34,33 +45,45 @@
     background: rgba(128, 128, 128, 0.14);
 }
 
+/* 分类标题 */
+
 .pub-category-title {
     font-size: 1.2em;
     font-weight: 700;
 }
 
+/* 分类内容区域 */
+
 .pub-category-content {
     padding: clamp(8px, 1.2vw, 16px);
     background: transparent;
+    color: inherit;
 }
 
 
-/* =================================
+/* ==========================================
+   Level 2: Publication Years
    二级折叠：发表年份
-   ================================= */
+   ========================================== */
 
-.pub-year {
+.pub-year-group {
+    display: block;
     width: 100%;
     box-sizing: border-box;
+
     margin: 8px 0;
 
     background: transparent;
+    color: inherit;
+
     border: 1px solid rgba(128, 128, 128, 0.20);
     border-radius: 6px;
     overflow: hidden;
 }
 
-.pub-year > summary {
+/* 年份标题栏 */
+
+.pub-year-group > summary {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -72,28 +95,35 @@
 
     cursor: pointer;
     list-style: none;
+
     transition: background 0.2s ease;
 }
 
-.pub-year > summary:hover {
+.pub-year-group > summary:hover {
     background: rgba(128, 128, 128, 0.08);
 }
+
+/* 年份标题 */
 
 .pub-year-title {
     font-size: 1.05em;
     font-weight: 600;
 }
 
+/* 年份对应的论文列表 */
+
 .pub-year-content {
     padding: clamp(12px, 1.5vw, 24px);
+
     background: transparent;
     color: inherit;
 }
 
 
-/* =================================
+/* ==========================================
+   Publication Count
    论文数量
-   ================================= */
+   ========================================== */
 
 .pub-count {
     margin-left: auto;
@@ -104,24 +134,32 @@
 
     font-size: 0.85em;
     font-weight: normal;
+
     opacity: 0.75;
 }
 
 
-/* =================================
+/* ==========================================
+   Accordion Arrow
    折叠箭头
-   ================================= */
+   ========================================== */
+
+/* 隐藏浏览器默认折叠箭头 */
 
 .pub-category > summary::-webkit-details-marker,
-.pub-year > summary::-webkit-details-marker {
+.pub-year-group > summary::-webkit-details-marker {
     display: none;
 }
 
+/* 自定义折叠箭头 */
+
 .pub-category > summary::after,
-.pub-year > summary::after {
+.pub-year-group > summary::after {
     content: "";
+
     width: 8px;
     height: 8px;
+    flex-shrink: 0;
 
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
@@ -130,27 +168,85 @@
     transition: transform 0.2s ease;
 }
 
+/* 展开状态下旋转箭头 */
+
 .pub-category[open] > summary::after,
-.pub-year[open] > summary::after {
+.pub-year-group[open] > summary::after {
     transform: rotate(45deg);
 }
 
+/* 展开状态下显示分隔线 */
+
 .pub-category[open] > summary,
-.pub-year[open] > summary {
+.pub-year-group[open] > summary {
     border-bottom: 1px solid rgba(128, 128, 128, 0.20);
 }
 
 
-/* =================================
+/* ==========================================
+   Keyboard Accessibility
+   键盘访问支持
+   ========================================== */
+
+.pub-category > summary:focus-visible,
+.pub-year-group > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+
+/* ==========================================
+   Responsive Layout
    移动端适配
-   ================================= */
+   ========================================== */
 
 @media (max-width: 600px) {
+
+    .pub-category {
+        margin: 14px 0;
+    }
+
+    .pub-category > summary {
+        padding: 12px 14px;
+    }
+
+    .pub-category-title {
+        font-size: 1.1em;
+    }
+
     .pub-category-content {
         padding: 8px;
     }
 
+    .pub-year-group {
+        margin: 6px 0;
+    }
+
+    .pub-year-group > summary {
+        padding: 10px 12px;
+    }
+
     .pub-year-content {
         padding: 12px;
+    }
+
+    .pub-count {
+        padding: 2px 4px;
+    }
+}
+
+
+/* ==========================================
+   Reduced Motion
+   减少动态效果
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pub-category > summary,
+    .pub-year-group > summary,
+    .pub-category > summary::after,
+    .pub-year-group > summary::after {
+        transition: none;
     }
 }

@@ -1,0 +1,183 @@
+/* =================================
+   Student Groups
+   ================================= */
+
+.student-group {
+    margin: 20px 0;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 8px;
+    overflow: hidden;
+    background: transparent;
+}
+
+.student-group > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: clamp(14px, 1.5vw, 20px);
+    background: rgba(128, 128, 128, 0.08);
+    color: inherit;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.student-group > summary:hover {
+    background: rgba(128, 128, 128, 0.14);
+}
+
+.student-group-title {
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.student-count {
+    margin-left: auto;
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+
+/* Folding arrow */
+
+.student-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.student-group > summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+}
+
+.student-group[open] > summary::after {
+    transform: rotate(45deg);
+}
+
+
+/* =================================
+   Responsive Student Grid
+   ================================= */
+
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 16px;
+    padding: clamp(12px, 1.5vw, 24px);
+}
+
+
+/* =================================
+   Student Card
+   ================================= */
+
+.student-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background: transparent;
+    color: inherit;
+
+    border: 1px solid rgba(128, 128, 128, 0.20);
+    border-radius: 8px;
+}
+
+.student-card:hover {
+    border-color: rgba(128, 128, 128, 0.55);
+}
+
+
+/* =================================
+   Student Photo
+   ================================= */
+
+.student-photo,
+.student-avatar {
+    flex-shrink: 0;
+    width: 80px;
+    height: 100px;
+    border-radius: 6px;
+}
+
+.student-photo {
+    object-fit: cover;
+}
+
+.student-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(128, 128, 128, 0.12);
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+
+/* =================================
+   Student Information
+   ================================= */
+
+.student-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.student-name {
+    margin: 0 0 4px;
+    font-size: 1.1em;
+}
+
+.student-chinese-name,
+.student-program,
+.student-email {
+    font-size: 0.85em;
+    margin-bottom: 4px;
+}
+
+.student-research {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+    font-size: 0.85em;
+}
+
+.student-research p {
+    margin: 4px 0 0;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   Mobile Layout
+   ================================= */
+
+@media (max-width: 600px) {
+    .student-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .student-card {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .student-photo,
+    .student-avatar {
+        width: 64px;
+        height: 80px;
+    }
+}

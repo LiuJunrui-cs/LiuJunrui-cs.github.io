@@ -1,0 +1,31 @@
+- title: "Current Graduate Students"
+  students:
+    - name: "Jinglin Zhang"
+      program: "M.S."
+      period: "2025–Present"
+      research: "Data Mining & Recommender Systems"
+      initials: "JZ"
+      # photo: "/images/students/student-name.jpg"
+
+    - name: "Chenxu Yan"
+      program: "M.S."
+      period: "2026–Present"
+      research: "APT Detection"
+      initials: "CY"
+
+- title: "Current Undergraduate Students"
+  students:
+    - name: "Yuxin Li"
+      program: "B.E."
+      period: "2025–Present"
+      research: "Intelligent Publishing"
+      initials: "YL"
+
+    - name: "Shuai Zhu"
+      program: "B.E."
+      period: "2026–Present"
+      research: "Intelligent Publishing"
+      initials: "SZ"
+
+- title: "Alumni"
+  students: []
