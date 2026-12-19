@@ -17,13 +17,13 @@
   students:
     - name: "Yuxin Li"
       program: "B.E."
-      period: "2025–Present"
+      period: "2024–Present" 
       research: "Intelligent Publishing"
       initials: "YL"
 
     - name: "Shuai Zhu"
       program: "B.E."
-      period: "2026–Present"
+      period: "2025–Present"
       research: "Intelligent Publishing"
       initials: "SZ"
 
