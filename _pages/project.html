@@ -5,62 +5,88 @@ permalink: /project/
 author_profile: true
 ---
 
-{% assign projects = site.project | sort: "start_year" | reverse %}
+{% assign projects = site.project
+    | sort: "start_year"
+    | reverse %}
 
-{% assign ongoing_count = 0 %}
-{% for post in projects %}
-  {% if post.status == "ongoing" %}
-    {% assign ongoing_count = ongoing_count | plus: 1 %}
-  {% endif %}
-{% endfor %}
+{% assign project_statuses =
+    "ongoing,upcoming,completed,other" | split: "," %}
 
-{% if ongoing_count > 0 %}
-  <h2>Ongoing Projects</h2>
-  <hr />
+<div class="rp-container">
 
-  {% for post in projects %}
-    {% if post.status == "ongoing" %}
-      {% include project-compact.html project=post %}
+  {% for project_status in project_statuses %}
+
+    {% case project_status %}
+
+      {% when "ongoing" %}
+
+        {% assign group_title = "Ongoing Projects" %}
+        {% assign group_projects = projects
+            | where: "status", "ongoing" %}
+
+      {% when "upcoming" %}
+
+        {% assign group_title = "Upcoming Projects" %}
+        {% assign group_projects = projects
+            | where: "status", "upcoming" %}
+
+      {% when "completed" %}
+
+        {% assign group_title = "Completed Projects" %}
+        {% assign group_projects = projects
+            | where: "status", "completed" %}
+
+      {% else %}
+
+        {% assign group_title = "Other Projects" %}
+
+        {% assign group_projects = projects
+            | where_exp: "p", "p.status != 'ongoing'"
+            | where_exp: "p", "p.status != 'upcoming'"
+            | where_exp: "p", "p.status != 'completed'" %}
+
+    {% endcase %}
+
+    {% assign group_count = group_projects | size %}
+
+    {% if group_count > 0 %}
+
+      <details class="rp-group rp-group--{{ project_status }}" open>
+
+        <summary>
+
+          <span class="rp-group-title">
+            {{ group_title }}
+          </span>
+
+          <span class="rp-count">
+            {{ group_count }}
+          </span>
+
+        </summary>
+
+        <div class="rp-group-content">
+
+          {% for post in group_projects %}
+
+            <article class="rp-card">
+
+              {% include project-compact.html project=post %}
+
+            </article>
+
+          {% endfor %}
+
+        </div>
+
+      </details>
+
     {% endif %}
-  {% endfor %}
-{% endif %}
 
-{% assign completed_count = 0 %}
-{% for post in projects %}
-  {% if post.status == "completed" %}
-    {% assign completed_count = completed_count | plus: 1 %}
+  {% endfor %}
+
+  {% if projects.size == 0 %}
+    <p>No research projects available.</p>
   {% endif %}
-{% endfor %}
 
-{% if completed_count > 0 %}
-  <h2>Completed Projects</h2>
-  <hr />
-
-  {% for post in projects %}
-    {% if post.status == "completed" %}
-      {% include project-compact.html project=post %}
-    {% endif %}
-  {% endfor %}
-{% endif %}
-
-{% assign other_count = 0 %}
-{% for post in projects %}
-  {% unless post.status == "ongoing" or post.status == "completed" %}
-    {% assign other_count = other_count | plus: 1 %}
-  {% endunless %}
-{% endfor %}
-
-{% if other_count > 0 %}
-  <h2>Other Projects</h2>
-  <hr />
-
-  {% for post in projects %}
-    {% unless post.status == "ongoing" or post.status == "completed" %}
-      {% include project-compact.html project=post %}
-    {% endunless %}
-  {% endfor %}
-{% endif %}
-
-{% if projects.size == 0 %}
-  <p>No research projects available.</p>
-{% endif %}
+</div>

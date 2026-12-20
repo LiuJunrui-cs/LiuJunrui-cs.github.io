@@ -1,0 +1,285 @@
+/* ==========================================
+   Research Projects
+   ========================================== */
+
+.rp-container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   Project Groups
+   项目分类
+   ========================================== */
+
+.rp-group {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 16px 0;
+
+    background: transparent;
+    color: inherit;
+
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 8px;
+    overflow: hidden;
+
+    --rp-accent: #818892;
+}
+
+/* 不同项目状态的强调颜色 */
+
+.rp-group--ongoing {
+    --rp-accent: #39865a;
+}
+
+.rp-group--upcoming {
+    --rp-accent: #3269a8;
+}
+
+.rp-group--completed {
+    --rp-accent: #818892;
+}
+
+.rp-group--other {
+    --rp-accent: #9c8b72;
+}
+
+
+/* ==========================================
+   Group Header
+   分类标题栏
+   ========================================== */
+
+.rp-group > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: clamp(12px, 1.3vw, 18px);
+
+    background: rgba(128, 128, 128, 0.06);
+    color: inherit;
+
+    border-left: 4px solid var(--rp-accent);
+
+    cursor: pointer;
+    list-style: none;
+
+    transition: background 0.2s ease;
+}
+
+.rp-group > summary:hover {
+    background: rgba(128, 128, 128, 0.12);
+}
+
+.rp-group-title {
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.rp-count {
+    margin-left: auto;
+    padding: 2px 8px;
+
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+
+
+/* ==========================================
+   Accordion Arrow
+   折叠箭头
+   ========================================== */
+
+.rp-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.rp-group > summary::after {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+}
+
+.rp-group[open] > summary::after {
+    transform: rotate(45deg);
+}
+
+.rp-group[open] > summary {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.20);
+}
+
+
+/* ==========================================
+   Group Content
+   项目列表
+   ========================================== */
+
+.rp-group-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+
+    padding: clamp(10px, 1.2vw, 18px);
+    background: transparent;
+}
+
+
+/* ==========================================
+   Individual Project Card
+   单个项目卡片
+   ========================================== */
+
+.rp-card {
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: clamp(12px, 1.2vw, 18px)
+             clamp(14px, 1.5vw, 22px);
+
+    background: transparent;
+    color: inherit;
+
+    border: 1px solid rgba(128, 128, 128, 0.20);
+    border-radius: 6px;
+
+    transition: border-color 0.2s ease;
+}
+
+.rp-card:hover {
+    border-color: rgba(128, 128, 128, 0.55);
+}
+
+
+/* ==========================================
+   Existing Project Template Compatibility
+   兼容原有 project-compact.html
+   ========================================== */
+
+/* 移除原有条目的冗余边框和间距 */
+
+.rp-card .pub-item {
+    display: block;
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    color: inherit;
+}
+
+/* 项目标题 */
+
+.rp-card .pub-title {
+    margin: 0 0 8px;
+
+    font-size: 1.05em;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: inherit;
+}
+
+.rp-card .pub-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rp-card .pub-title a:hover {
+    text-decoration: underline;
+}
+
+/* 项目负责人、单位和起止时间 */
+
+.rp-card .pub-citation {
+    margin: 0 0 10px;
+
+    font-size: 0.85em;
+    line-height: 1.6;
+
+    color: inherit;
+    opacity: 0.85;
+
+    overflow-wrap: break-word;
+}
+
+/* 项目编号和资助金额 */
+
+.rp-card .pub-links {
+    margin: 0;
+    padding-top: 8px;
+
+    border-top: 1px solid rgba(128, 128, 128, 0.15);
+
+    color: inherit;
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   Accessibility
+   ========================================== */
+
+.rp-group > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+
+/* ==========================================
+   Mobile Layout
+   移动端适配
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .rp-group {
+        margin: 12px 0;
+    }
+
+    .rp-group > summary {
+        padding: 12px;
+    }
+
+    .rp-group-title {
+        font-size: 1.05em;
+    }
+
+    .rp-group-content {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .rp-card {
+        padding: 12px;
+    }
+
+    .rp-card .pub-title {
+        font-size: 1em;
+    }
+}
+
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rp-group > summary,
+    .rp-group > summary::after,
+    .rp-card {
+        transition: none;
+    }
+}

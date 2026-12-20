@@ -10,7 +10,7 @@ role: pi
 
 # 资助信息
 funding: "BIGC"
-grant_number: "项目编号"
+grant_number: "Ea202710"
 
 # 项目总经费，单位：万元人民币
 total_funding: 10
