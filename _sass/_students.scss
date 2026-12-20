@@ -38,7 +38,10 @@
     opacity: 0.75;
 }
 
-/* Folding arrow */
+
+/* =================================
+   Folding Arrow
+   ================================= */
 
 .student-group > summary::-webkit-details-marker {
     display: none;
@@ -67,7 +70,7 @@
 
 .student-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
     gap: 16px;
     padding: clamp(12px, 1.5vw, 24px);
 }
@@ -78,18 +81,28 @@
    ================================= */
 
 .student-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
+    --student-photo-width: 140px;
 
+    position: relative;
+    display: flex;
+    align-items: stretch;
+
+    box-sizing: border-box;
     min-width: 0;
-    padding: 16px;
+    min-height: 170px;
+
+    padding: 0;
+    padding-left: var(--student-photo-width);
 
     background: transparent;
     color: inherit;
 
     border: 1px solid rgba(128, 128, 128, 0.20);
     border-radius: 8px;
+
+    overflow: hidden;
+
+    transition: border-color 0.2s ease;
 }
 
 .student-card:hover {
@@ -98,20 +111,32 @@
 
 
 /* =================================
-   Student Photo
+   Student Photo and Avatar
    ================================= */
 
 .student-photo,
 .student-avatar {
-    flex-shrink: 0;
-    width: 80px;
-    height: 100px;
-    border-radius: 6px;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: var(--student-photo-width);
+    height: 100%;
+
+    margin: 0;
+    border-radius: 0;
 }
 
+/* Student Photo */
+
 .student-photo {
+    display: block;
+
     object-fit: cover;
+    object-position: center;
 }
+
+/* Placeholder Avatar */
 
 .student-avatar {
     display: flex;
@@ -119,8 +144,10 @@
     justify-content: center;
 
     background: rgba(128, 128, 128, 0.12);
-    font-size: 1.3em;
+
+    font-size: 2em;
     font-weight: 600;
+    letter-spacing: 1px;
 }
 
 
@@ -129,14 +156,21 @@
    ================================= */
 
 .student-info {
+    display: flex;
     flex: 1;
+    flex-direction: column;
+    justify-content: center;
+
     min-width: 0;
+    padding: 18px 20px;
+
     overflow-wrap: break-word;
 }
 
 .student-name {
     margin: 0 0 4px;
     font-size: 1.1em;
+    font-weight: 700;
 }
 
 .student-chinese-name,
@@ -146,10 +180,17 @@
     margin-bottom: 4px;
 }
 
+
+/* =================================
+   Research Interests
+   ================================= */
+
 .student-research {
     margin-top: 10px;
     padding-top: 8px;
+
     border-top: 1px solid rgba(128, 128, 128, 0.2);
+
     font-size: 0.85em;
 }
 
@@ -164,6 +205,7 @@
    ================================= */
 
 @media (max-width: 600px) {
+
     .student-grid {
         grid-template-columns: 1fr;
         gap: 10px;
@@ -171,13 +213,16 @@
     }
 
     .student-card {
-        padding: 12px;
-        gap: 12px;
+        --student-photo-width: 108px;
+
+        min-height: 136px;
     }
 
-    .student-photo,
+    .student-info {
+        padding: 12px 14px;
+    }
+
     .student-avatar {
-        width: 64px;
-        height: 80px;
+        font-size: 1.6em;
     }
 }
