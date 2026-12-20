@@ -1,0 +1,262 @@
+/* =================================
+   Teaching Groups
+   ================================= */
+
+.teaching-group {
+    margin: 20px 0;
+
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 8px;
+
+    overflow: hidden;
+    background: transparent;
+}
+
+.teaching-group > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: clamp(14px, 1.5vw, 20px);
+
+    background: rgba(128, 128, 128, 0.08);
+    color: inherit;
+
+    cursor: pointer;
+    list-style: none;
+
+    transition: background 0.2s ease;
+}
+
+.teaching-group > summary:hover {
+    background: rgba(128, 128, 128, 0.14);
+}
+
+.teaching-group-title {
+    font-size: 1.15em;
+    font-weight: 700;
+}
+
+.teaching-count {
+    margin-left: auto;
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+
+
+/* =================================
+   Folding Arrow
+   ================================= */
+
+.teaching-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.teaching-group > summary::after {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+}
+
+.teaching-group[open] > summary::after {
+    transform: rotate(45deg);
+}
+
+
+/* =================================
+   Teaching Grid
+   ================================= */
+
+.teaching-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+    padding: clamp(12px, 1.5vw, 24px);
+}
+
+
+/* =================================
+   Teaching Card
+   ================================= */
+
+.teaching-card {
+    min-width: 0;
+
+    padding: clamp(14px, 1.6vw, 22px);
+
+    border: 1px solid rgba(128, 128, 128, 0.20);
+    border-left: 4px solid rgba(50, 105, 168, 0.65);
+    border-radius: 8px;
+
+    background: transparent;
+    color: inherit;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.teaching-card:hover {
+    border-color: rgba(128, 128, 128, 0.45);
+    border-left-color: rgba(50, 105, 168, 1);
+
+    background: rgba(128, 128, 128, 0.04);
+}
+
+
+/* =================================
+   Course Header
+   ================================= */
+
+.teaching-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 6px;
+}
+
+.teaching-title {
+    margin: 0;
+
+    font-size: 1.15em;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: break-word;
+}
+
+.teaching-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.teaching-title a:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   Course Year
+   ================================= */
+
+.teaching-year {
+    flex-shrink: 0;
+
+    padding: 4px 10px;
+
+    background: rgba(128, 128, 128, 0.12);
+    border-radius: 5px;
+
+    font-size: 0.8em;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =================================
+   English Course Title
+   ================================= */
+
+.teaching-english-title {
+    margin-bottom: 6px;
+
+    font-size: 0.9em;
+    opacity: 0.85;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   Course Metadata
+   ================================= */
+
+.teaching-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 4px 8px;
+
+    color: inherit;
+    font-size: 0.85em;
+    opacity: 0.8;
+
+    line-height: 1.5;
+}
+
+.teaching-meta span:not(:last-child)::after {
+    content: " · ";
+    margin-left: 8px;
+}
+
+
+/* =================================
+   Course Description
+   ================================= */
+
+.teaching-description {
+    margin-top: 12px;
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(128, 128, 128, 0.20);
+
+    font-size: 0.9em;
+    line-height: 1.6;
+}
+
+.teaching-description p {
+    margin: 0 0 6px;
+}
+
+.teaching-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =================================
+   Mobile Layout
+   ================================= */
+
+@media (max-width: 600px) {
+
+    .teaching-grid {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .teaching-card {
+        padding: 12px 14px;
+    }
+
+    .teaching-header {
+        gap: 8px;
+    }
+
+    .teaching-title {
+        font-size: 1.05em;
+    }
+
+    .teaching-year {
+        padding: 3px 8px;
+    }
+
+    .teaching-meta {
+        font-size: 0.8em;
+    }
+}

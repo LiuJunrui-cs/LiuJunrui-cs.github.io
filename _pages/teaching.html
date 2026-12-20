@@ -5,8 +5,111 @@ permalink: /teaching/
 author_profile: true
 ---
 
-{% include base_path %}
+{% assign courses = site.teaching | sort: "date" | reverse %}
+{% assign teaching_groups = courses | group_by: "type" %}
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="teaching-list">
+
+  {% for group in teaching_groups %}
+
+    {% assign course_type = group.name | downcase %}
+
+    {% case course_type %}
+
+      {% when "undergraduate course" %}
+        {% assign group_title = "Undergraduate Courses" %}
+
+      {% when "graduate course" %}
+        {% assign group_title = "Graduate Courses" %}
+
+      {% when "postgraduate course" %}
+        {% assign group_title = "Graduate Courses" %}
+
+      {% else %}
+        {% assign group_title = group.name | default: "Other Courses" %}
+
+    {% endcase %}
+
+    <details class="teaching-group" open>
+
+      <summary>
+
+        <span class="teaching-group-title">
+          {{ group_title }}
+        </span>
+
+        <span class="teaching-count">
+          {{ group.items | size }}
+        </span>
+
+      </summary>
+
+      <div class="teaching-grid">
+
+        {% for course in group.items %}
+
+          <article class="teaching-card">
+
+            <div class="teaching-header">
+
+              <h3 class="teaching-title">
+                <a href="{{ course.url | relative_url }}">
+                  {{ course.title }}
+                </a>
+              </h3>
+
+              {% if course.date %}
+                <span class="teaching-year">
+                  {{ course.date | date: "%Y" }}
+                </span>
+              {% endif %}
+
+            </div>
+
+            {% if course.english_title %}
+
+              <div class="teaching-english-title">
+                {{ course.english_title }}
+              </div>
+
+            {% endif %}
+
+            <div class="teaching-meta">
+
+              {% if course.venue %}
+                <span>{{ course.venue }}</span>
+              {% endif %}
+
+              {% if course.location %}
+                <span>{{ course.location }}</span>
+              {% endif %}
+
+              {% if course.semester %}
+                <span>{{ course.semester }}</span>
+              {% endif %}
+
+              {% if course.hours %}
+                <span>{{ course.hours }} hours</span>
+              {% endif %}
+
+            </div>
+
+            {% if course.description %}
+
+              <div class="teaching-description">
+                {{ course.description | markdownify }}
+              </div>
+
+            {% endif %}
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+    </details>
+
+  {% endfor %}
+
+</div>
