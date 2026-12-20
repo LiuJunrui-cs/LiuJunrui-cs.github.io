@@ -24,6 +24,10 @@ My research interests include recommender systems, data mining, natural language
 
 # News
 
+
+- **2026-12-20**: 热烈庆祝我们的论文被IPM接受！🍾
+	Congratulations — our paper was accepted by IPM.
+
 - **2026-09-21**: 祝贺张婧霖同学的论文被DependSys‘ 26 接收为常规全文！🍾
 
 	Congratulations — Jinglin Zhang's paper was accepted as a REGULAR FULL PAPER at DependSys‘ 26.
